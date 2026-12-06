@@ -348,7 +348,7 @@ const entries: ProjectEntry[] = [
         id: "wave-trophies",
         section: "personal",
         title: "WAVE Trophies",
-        summary: "Custom metal trophies for The WAVE at WPI VEX Signature Event, made 16 at a time with a CNC router, CNC mill, laser, and powder coating.",
+        summary: "Custom metal trophies for WAVE at WPI, a VEX Signature Event, made 16 at a time with a CNC router, CNC mill, laser, and powder coating.",
         date: "2025 – 2026",
         role: "Proposed & designed",
         technologies: ["Design for Manufacturing", "CNC Routing", "CNC Milling", "Laser Engraving", "Powder Coating"],
