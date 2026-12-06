@@ -344,6 +344,16 @@ const entries: ProjectEntry[] = [
     placeholder({ id: "art-project", section: "wpi", group: "art", title: "Art Project", role: "Course: AR____" }),
 
     // ---- Personal ----
+    {
+        id: "wave-trophies",
+        section: "personal",
+        title: "WAVE Trophies",
+        summary: "Custom metal trophies for The WAVE at WPI VEX Signature Event, made 16 at a time with a CNC router, CNC mill, laser, and powder coating.",
+        date: "2025 – 2026",
+        role: "Proposed & designed",
+        technologies: ["Design for Manufacturing", "CNC Routing", "CNC Milling", "Laser Engraving", "Powder Coating"],
+        image: "assets/projects/wave-trophies/wave-trophies.jpg",
+    },
     placeholder({ id: "portfolio-website", section: "personal", title: "Personal Portfolio Website" }),
     placeholder({ id: "whiteboard-art-robot", section: "personal", title: "Whiteboard Art Robot" }),
     placeholder({ id: "frc-motor-controller", section: "personal", title: "FRC Motor Controller" }),

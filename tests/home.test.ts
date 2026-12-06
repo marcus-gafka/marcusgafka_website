@@ -76,7 +76,7 @@ describe("featured projects", () => {
 });
 
 describe("live site (drafts hidden)", () => {
-    it("hides draft sections from the sidebar and their hero lines", async () => {
+    it("shows the Personal section (no longer a draft) in the sidebar and hero", async () => {
         vi.resetModules();
         vi.doMock("../src/utils/drafts", async importOriginal => {
             const actual = await importOriginal<typeof import("../src/utils/drafts")>();
@@ -90,9 +90,9 @@ describe("live site (drafts hidden)", () => {
         const { renderHome: renderLiveHome } = await import("../src/pages/home");
         const { createSidebar } = await import("../src/components/sidebar");
 
-        expect(liveSections.map(s => s.id)).not.toContain("personal");
-        expect(renderLiveHome().querySelector('.hero-link[href="#/personal"]')).toBeNull();
-        expect(createSidebar().querySelector('.nav-link[data-section="personal"]')).toBeNull();
+        expect(liveSections.map(s => s.id)).toContain("personal");
+        expect(renderLiveHome().querySelector('.hero-link[href="#/personal"]')).not.toBeNull();
+        expect(createSidebar().querySelector('.nav-link[data-section="personal"]')).not.toBeNull();
 
         vi.doUnmock("../src/utils/drafts");
         vi.resetModules();

@@ -44,7 +44,7 @@ npm run portfolio    # PDF portfolio of the live content → planning/ + public/
 - Publish: `git switch live && git merge dev && git push && git switch dev`.
 - Drafts (placeholder projects, empty paragraph posts) are in the code on both branches;
   the production build hides them (`src/utils/drafts.ts`, `SHOW_DRAFTS`). A whole section can be a
-  draft (`draft: true` in sections.ts, currently Personal): hidden from the live sidebar, its URL
+  draft (`draft: true` in sections.ts; none currently): hidden from the live sidebar, its URL
   404s, and its home hero line is dropped.
 - Domain: GoDaddy DNS → GitHub Pages (A records 185.199.108–111.153, `www` CNAME →
   `marcus-gafka.github.io`), `public/CNAME`, HTTPS enforced. Repo:
@@ -176,7 +176,7 @@ planning" / "reread planning" = read it and sync to the site.
 
 ## Open items (as of 2026-11-11)
 - Placeholders (drafts) awaiting write-ups: ME3902, RBE2001, art projects, V3, Whiplash,
-  Trophies (RRC), VEX 2373M, BEST, all Personal projects, paragraph posts (Why I Love FRC,
+  Trophies (RRC), VEX 2373M, BEST, Personal projects other than WAVE Trophies, paragraph posts (Why I Love FRC,
   What Is the WPI RRC?, Early Robotics Interest, Art in Engineering).
 - RBE4815 (B-Term 2026, Coursework · Current) was written by Claude from the lecture slides and two
   clips (no `website.md` from Marcus; Claude's draft is in planning). Unconfirmed: "Lab team of 5"

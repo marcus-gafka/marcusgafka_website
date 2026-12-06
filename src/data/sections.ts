@@ -127,7 +127,6 @@ const allSections: Section[] = [
         label: "Personal",
         title: "Personal Projects",
         intro: "Things I build on my own time.",
-        draft: true,
     },
 ];
 
