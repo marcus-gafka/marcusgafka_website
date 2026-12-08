@@ -102,7 +102,7 @@ planning" / "reread planning" = read it and sync to the site.
   Transitions API where supported (crossfade; the project title morphs between card/post `[data-project-title]`
   and the page `h1`), else the CSS fade-in.
 - `src/data/`
-  - `profile.ts` — `featured` = hand-picked home Featured Projects (ids); name, headshots, hero text (`heroIntro`, `heroLinks`: optional multi-word
+  - `profile.ts` — `featured` = hand-picked home Featured Projects (ids); name, headshots, hero text (`heroIntro` = first line, links to About Me; `heroLinks`: optional multi-word
     `lead` for the dash bullet, and `highlight` = words anywhere that grow on hover, default lead), email, GoatCounter code, resume PDF path.
   - `sections.ts` — sidebar sections, their groups, `highlights`, `textPosts`,
     `sectionAliases`, `logos`; `visibleTextPosts()`. Paragraph post bodies live in
@@ -159,7 +159,8 @@ planning" / "reread planning" = read it and sync to the site.
   details plum `#522b47` (tags) and burgundy `#7b0828` (section group rules, callouts, active states;
   never text; write-up h2s and right-panel group headers use the plain border color).
   Sidebar is sage (soft vertical gradient) with black text; active nav = black pill, white text, burgundy bar.
-- Home: hero lines link to sections; hovering grows/bolds the lead in sage. Line height is
+- Home: hero lines: intro → About Me, then Work, WPI, Competitive Robotics (Personal has no line).
+  Sidebar order matches: Home, About Me, then sections. Hero lines link to sections; hovering grows/bolds the lead in sage. Line height is
   fixed so hover never shifts layout. ≥1140px wide the home page fills exactly one screen
   (featured photos shrink via a subgrid so card titles/blurbs are never cut off, kept between 12:5 and 4:3
   so the crop never cuts a logo; screens ≤760px tall

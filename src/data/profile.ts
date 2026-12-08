@@ -15,7 +15,7 @@ export const profile = {
     headshot: "assets/profile/headshot.jpg",
     /** Close crop of the face, used as the round avatar on phones */
     headshotSmall: "assets/profile/headshot-face.jpg",
-    /** Home page hero: "Hi! I'm <name>" followed by these lines */
+    /** Home page hero: "Hi! I'm <name>" followed by this line (links to About Me) and the heroLinks */
     heroIntro: "Passionate engineer, designer, roboticist, and hobbyist",
     /**
      * Each line links to a sidebar section (id from sections.ts). On hover its
@@ -34,7 +34,6 @@ export const profile = {
             lead: "First Robotics Competition",
             section: "robotics",
         },
-        { text: "Tinkerer, maker, and curious problem solver", section: "personal" },
     ] satisfies HeroLink[],
     /** Home page Featured Projects, in order (project ids from projects.ts) */
     featured: ["deka", "nasa-jsc", "rbe4540"],

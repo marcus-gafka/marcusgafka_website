@@ -5,8 +5,8 @@ import { createContactLinks } from "./contactLinks";
 
 const navItems = [
     { section: "home", label: "Home", href: "#/" },
-    ...sections.map(section => ({ section: section.id, label: section.label, href: sectionHref(section.id) })),
     { section: "about", label: "About Me", href: "#/about" },
+    ...sections.map(section => ({ section: section.id, label: section.label, href: sectionHref(section.id) })),
 ];
 
 export function createSidebar(): HTMLElement {

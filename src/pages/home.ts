@@ -57,7 +57,9 @@ export function renderHome(): HTMLElement {
                 <p class="hero-greeting">Hi! I'm</p>
                 <h1>${escapeHtml(profile.name)}</h1>
                 <ul class="hero-list">
-                    <li class="hero-intro">${withLead(profile.heroIntro, { highlight: [] })}</li>
+                    <li class="hero-intro">
+                        <a class="hero-link" href="#/about">${withLead(profile.heroIntro)}</a>
+                    </li>
                     ${profile.heroLinks.filter(link => findSection(link.section)).map(heroLink).join("")}
                 </ul>
             </div>

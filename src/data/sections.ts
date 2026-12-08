@@ -56,7 +56,7 @@ export interface Section {
     draft?: boolean;
 }
 
-// Sidebar order. Home and About Me are added around these by the sidebar.
+// Sidebar order (matches the home hero lines). Home and About Me are added before these by the sidebar.
 const allSections: Section[] = [
     {
         id: "work",

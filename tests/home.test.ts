@@ -12,7 +12,7 @@ describe("home hero", () => {
     });
 
     it("wraps each hero link's lead for the hover effect", () => {
-        const links = renderHome().querySelectorAll<HTMLAnchorElement>(".hero-link");
+        const links = renderHome().querySelectorAll<HTMLAnchorElement>(".hero-list li:not(.hero-intro) .hero-link");
         expect(links).toHaveLength(profile.heroLinks.length);
 
         links.forEach((link, i) => {
@@ -30,8 +30,14 @@ describe("home hero", () => {
         expect([...link.querySelectorAll(".hero-link-first")].map(el => el.textContent)).toEqual(["DEKA", "NASA"]);
     });
 
-    it("never highlights the intro line", () => {
-        expect(renderHome().querySelector(".hero-intro .hero-link-first")).toBeNull();
+    it("links the intro line to About Me", () => {
+        const intro = renderHome().querySelector<HTMLAnchorElement>(".hero-intro .hero-link")!;
+        expect(intro.getAttribute("href")).toBe("#/about");
+        expect(intro.querySelector(".hero-link-first")?.textContent).toBe("Passionate");
+    });
+
+    it("no longer has the Tinkerer line", () => {
+        expect(renderHome().querySelector('.hero-link[href="#/personal"]')).toBeNull();
     });
 
     it("only uses a lead that the text actually starts with", () => {
@@ -76,7 +82,7 @@ describe("featured projects", () => {
 });
 
 describe("live site (drafts hidden)", () => {
-    it("shows the Personal section (no longer a draft) in the sidebar and hero", async () => {
+    it("shows the Personal section (no longer a draft) in the sidebar", async () => {
         vi.resetModules();
         vi.doMock("../src/utils/drafts", async importOriginal => {
             const actual = await importOriginal<typeof import("../src/utils/drafts")>();
@@ -87,11 +93,9 @@ describe("live site (drafts hidden)", () => {
             };
         });
         const { sections: liveSections } = await import("../src/data/sections");
-        const { renderHome: renderLiveHome } = await import("../src/pages/home");
         const { createSidebar } = await import("../src/components/sidebar");
 
         expect(liveSections.map(s => s.id)).toContain("personal");
-        expect(renderLiveHome().querySelector('.hero-link[href="#/personal"]')).not.toBeNull();
         expect(createSidebar().querySelector('.nav-link[data-section="personal"]')).not.toBeNull();
 
         vi.doUnmock("../src/utils/drafts");
