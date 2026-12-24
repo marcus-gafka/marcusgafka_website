@@ -128,6 +128,17 @@
     transform: none;
 }
 
+/*
+ * Scrolling past the top or bottom of the page (the rubber-band bounce) shows
+ * whatever lies beyond it. Shadows carry the sidebar's end colors out there
+ * without making the page any longer. The right panel does the same (feed.css).
+ */
+@media (min-width: 761px) {
+    .sidebar {
+        box-shadow: 0 -100vh var(--sidebar-top), 0 100vh var(--sidebar-bottom);
+    }
+}
+
 /* Phones: a sticky top bar with photo, name, and a ☰ menu */
 @media (max-width: 760px) {
     .layout {

@@ -233,6 +233,15 @@
     color: var(--muted);
 }
 
+/* Continue the panel (and its 1px left border) past the page's ends, like the sidebar in layout.css */
+@media (min-width: 1101px) {
+    .project-nav {
+        box-shadow:
+            1px -100vh var(--panel), 0 -100vh var(--border),
+            1px 100vh var(--panel), 0 100vh var(--border);
+    }
+}
+
 /* The strip label only appears when the panel becomes a strip (below) */
 .project-nav-label {
     display: none;

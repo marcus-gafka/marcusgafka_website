@@ -15,7 +15,9 @@
     --sidebar-text: #0f0e0e;
     --sidebar-hover: rgba(15, 14, 14, 0.1);
     /* A soft top-to-bottom shade so the sage column isn't one flat block */
-    --sidebar-gradient: linear-gradient(180deg, #9ab5a9 0%, #8daa9d 45%, #7d998c 100%);
+    --sidebar-top: #9ab5a9;
+    --sidebar-bottom: #7d998c;
+    --sidebar-gradient: linear-gradient(180deg, var(--sidebar-top) 0%, var(--sidebar-bg) 45%, var(--sidebar-bottom) 100%);
     --sidebar-active: #fbf5f3;  /* white text on the black active pill */
 
     /* Details. Too dark for text on black, so use as fills and rules only */
