@@ -13,11 +13,12 @@ DEKA/NASA intern). Live at https://marcusgafka.com. Modeled on a friend's repo i
 - Logos on the dark site should be transparent PNGs (e.g. DEKA: white letters + glow, background
   removed by un-mixing the glow against white); `figure.logo` has no border/background.
 - Strip metadata (GPS!) from phone photos before they go in `public/` — re-save via Pillow.
-- The site's resume (`public/resume/Marcus_Gafka_Resume.pdf`) is a **redacted copy** of
-  `planning/MarcusResume_*.pdf`: home + school addresses and cell phone removed with real
-  PyMuPDF redaction (`apply_redactions`, text deleted, not covered), contact line rebuilt as
-  centered `email | linkedin.com/in/marcus-gafka` links, metadata cleared. Verify with
-  `pdftotext` that no address/phone text remains. Never publish the original.
+- The site's resume (`public/resume/Marcus_Gafka_Resume.pdf`) is a **public copy** of the newest
+  `planning/MarcusResume_*.html`: same page, but the contact line is only
+  `email | linkedin.com/in/marcus-gafka | marcusgafka.com` (no phone, no addresses, no city).
+  Change that line in a scratchpad copy of the HTML *before* printing, so the private text is never in
+  the PDF, then clear the metadata (PyMuPDF). Verify with `pdftotext` that no address/phone text
+  remains. Never publish the original. See "Resume style" below.
 - Force-pushes / history rewrites are blocked by the permission classifier; give Marcus the
   command to run with `!` instead.
 
@@ -174,6 +175,23 @@ planning" / "reread planning" = read it and sync to the site.
   to the copied CSS so fade-ins don't blank screenshots. Use a separate `--user-data-dir` and
   `--timeout=3000`: `--virtual-time-budget` hangs on these pages. Measure page heights with a small
   Chrome DevTools-protocol script (`--remote-debugging-port`, evaluate `scrollHeight`).
+
+## Resume style (keep unless Marcus changes it)
+- Source: `planning/MarcusResume_<date>_new-style.html` (fonts embedded) → PDF with
+  `google-chrome --headless=new --no-pdf-header-footer --timeout=3000 --print-to-pdf=...`.
+  Modeled on `planning/resume_template_screenshot.png`. Always exactly one letter page; keep the
+  planning HTML and PDF in sync, and update the public copy when Marcus asks.
+- Look: navy `#134079` headings and bold lead-ins, thin blue-gray rules between sections, gray body text.
+  Inter (name, contact, section titles, objective), Lato (body), Times New Roman italic (roles, dates).
+- Internships and Activities are three columns that never overlap horizontally: section title |
+  employer, role, bullets | dates. Bullets wrap before the date column.
+- Dates are right-aligned, start level with the role, and wrap to stay narrow: `Summer / 2026`,
+  `Summers / 2023 / 2024 / 2025` (one year per line, no commas), `8/2023 / to present`.
+  Ranges use "to", never a dash.
+- Education: two columns, school name and `City | 8/2023 to present` centered on one line, with a small
+  gap (5pt) before the bullets.
+- Keep hyphenated words (closed-loop, real-time) on one line (`white-space:nowrap`), so text
+  extractors don't join them.
 
 ## Open items (as of 2026-11-11)
 - Placeholders (drafts) awaiting write-ups: ME3902, RBE2001, art projects, V3, Whiplash,
