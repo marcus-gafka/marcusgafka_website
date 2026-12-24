@@ -15,7 +15,7 @@ export const profile = {
     headshot: "assets/profile/headshot.jpg",
     /** Close crop of the face, used as the round avatar on phones */
     headshotSmall: "assets/profile/headshot-face.jpg",
-    /** Home page hero: "Hi! I'm <name>" followed by this line (links to About Me) and the heroLinks */
+    /** Home page hero: "Hi! I'm <name>" followed by this line (plain text) and the heroLinks */
     heroIntro: "Passionate engineer, designer, roboticist, and hobbyist",
     /**
      * Each line links to a sidebar section (id from sections.ts). On hover its

@@ -12,7 +12,7 @@ describe("home hero", () => {
     });
 
     it("wraps each hero link's lead for the hover effect", () => {
-        const links = renderHome().querySelectorAll<HTMLAnchorElement>(".hero-list li:not(.hero-intro) .hero-link");
+        const links = renderHome().querySelectorAll<HTMLAnchorElement>(".hero-link");
         expect(links).toHaveLength(profile.heroLinks.length);
 
         links.forEach((link, i) => {
@@ -30,10 +30,9 @@ describe("home hero", () => {
         expect([...link.querySelectorAll(".hero-link-first")].map(el => el.textContent)).toEqual(["DEKA", "NASA"]);
     });
 
-    it("links the intro line to About Me", () => {
-        const intro = renderHome().querySelector<HTMLAnchorElement>(".hero-intro .hero-link")!;
-        expect(intro.getAttribute("href")).toBe("#/about");
-        expect(intro.querySelector(".hero-link-first")?.textContent).toBe("Passionate");
+    it("keeps the intro line plain text: no link, no hover highlight", () => {
+        const intro = renderHome().querySelector(".hero-intro")!;
+        expect(intro.querySelector("a, .hero-link-first")).toBeNull();
     });
 
     it("no longer has the Tinkerer line", () => {
